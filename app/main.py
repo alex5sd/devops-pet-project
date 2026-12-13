@@ -1,4 +1,5 @@
 import os
+import socket
 import psycopg2
 from fastapi import FastAPI
 from prometheus_fastapi_instrumentator import Instrumentator
@@ -40,7 +41,13 @@ def read_root():
         conn.commit()
         cur.close()
         conn.close()
-        return {"status": "OK", "message": "Привет, будущий DevOps!", "total_visits": count}
+        return {
+            "status": "OK",
+            "version": "2.0 (CI/CD работает!)",
+            "container_id": socket.gethostname(),
+            "message": "Автоматическая доставка прошла успешно!",
+            "total_visits": count
+        }
     except Exception as e:
         return {"status": "ERROR", "details": str(e)}
 
