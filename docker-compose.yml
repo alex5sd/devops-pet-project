@@ -14,7 +14,7 @@ services:
       retries: 5
 
   web:
-    build: .
+    image: alex99s/devops-tracker:latest
     expose:
       - "8000"
     environment:
